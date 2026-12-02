@@ -98,7 +98,7 @@ def doMCS(N, ds, vref, x, dt, vavg, N0, phi0, eAccum):
 
 
 #Actually running the code
-count = 1000
+count = 5000
 while count>0:
     N, vref, vavg, eAccum = doMCS(N, ds, vref, x, dt, vavg, N0, phi0, eAccum)
     mcs+=1
@@ -108,8 +108,13 @@ phi0 = phi0 / np.sqrt(np.sum(phi0**2) * ds)
 
 print("energy = " + str(eAccum/mcs))
 
-plt.plot(xv, phi0)
+xc = xv + ds/2                                    # bin centers
+exact = (1/np.pi)**0.25 * np.exp(-xc**2 / 2)
+
+plt.plot(xc, exact, label="Exact")
+plt.plot(xc, phi0, label="QMC", color='red')
+plt.legend()
+plt.xlim(-5, 5)
 plt.xlabel("x")
 plt.ylabel("phi0(x)")
 plt.show()
-
