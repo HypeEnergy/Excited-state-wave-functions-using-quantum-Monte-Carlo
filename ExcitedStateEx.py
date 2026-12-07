@@ -10,7 +10,6 @@ def potential(x):
 
 numberOfBins = 10000
 ds = 0.05
-
 N = 1000
 N0 = N
 x = np.zeros(2*numberOfBins)

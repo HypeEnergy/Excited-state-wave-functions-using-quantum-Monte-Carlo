@@ -10,11 +10,9 @@ def potential(x):
 
 '''
 Place N_0 walkers at initial set of positions Xi
-
 computer reference energy: Vref = Sum( V(xi)/N_0  )
 
-numberOfBins - number of points ove
-
+numberOfBins - number of points over
 x[]     positions of walkers
 phi0[]   estimate of ground state wave function
 xv[]     x values for computing phi0
