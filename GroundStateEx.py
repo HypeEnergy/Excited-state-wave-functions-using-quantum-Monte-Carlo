@@ -1,12 +1,12 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-rng = np.random.default_rng(6767676767)
+rng = np.random.default_rng(67)
 
 def potential(x):
     k, a3, a4 = 1, 1, 1
-    return 0.5*k*x**2 # 1D Harmonic Ocisllator
-    #return -0.5*k*x**2 + a3*x**3 + a4*x**4 # 1D double-well oscillator
+    #return 0.5*k*x**2 # 1D Harmonic Ocisllator
+    return -0.5*k*x**2 + a3*x**3 + a4*x**4 # 1D double-well oscillator
 
 '''
 Place N_0 walkers at initial set of positions Xi
@@ -29,8 +29,8 @@ xmin    minimum x
 mcs     Num of mcs run  (I THINK)
 '''
 
-numberOfBins = 1000
-ds = 0.1
+numberOfBins = 10000
+ds = 0.05
 
 N = 1000
 N0 = N
@@ -58,7 +58,7 @@ dt = ds**2
 
 def monteCarloWalk(N, ds, vref, x, dt, N0):
     vsum = 0
-    for i in range(N-1):
+    for i in range(N-1, -1, -1):
         if rng.random() < 0.5:
             x[i] += ds
         else:
@@ -98,6 +98,12 @@ def doMCS(N, ds, vref, x, dt, vavg, N0, phi0, eAccum):
 
 
 #Actually running the code
+
+count=1000
+while count>0:
+    N, vref, vavg = monteCarloWalk(N, ds, vref, x, dt, N0)
+    count-=1
+
 count = 5000
 while count>0:
     N, vref, vavg, eAccum = doMCS(N, ds, vref, x, dt, vavg, N0, phi0, eAccum)
@@ -109,9 +115,10 @@ phi0 = phi0 / np.sqrt(np.sum(phi0**2) * ds)
 print("energy = " + str(eAccum/mcs))
 
 xc = xv + ds/2                                    # bin centers
-exact = (1/np.pi)**0.25 * np.exp(-xc**2 / 2)
+#exact = (1/np.pi)**0.25 * np.exp(-xc**2 / 2)
+#curve = -0.5*xc**2 + xc**3 + xc**4
 
-plt.plot(xc, exact, label="Exact")
+#plt.plot(xc, curve, label="Exact")
 plt.plot(xc, phi0, label="QMC", color='red')
 plt.legend()
 plt.xlim(-5, 5)
